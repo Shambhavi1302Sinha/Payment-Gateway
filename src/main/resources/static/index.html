@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Gateway Dashboard</title>
+    <link rel="stylesheet" href="/styles.css?v=20260502-localdemo">
+</head>
+<body>
+<div id="authShell" class="auth-shell">
+    <section class="auth-card">
+        <div class="auth-brand">
+            <p class="eyebrow">Payment Gateway Access</p>
+            <h1>Sign in to continue to the dashboard.</h1>
+            <p class="hero-text">Use the demo account below or reset the password from the forgot password flow.</p>
+        </div>
+
+        <form id="loginForm" class="stack-form">
+            <label>
+                Email
+                <input type="email" id="loginEmail" value="admin@payment.local" required>
+            </label>
+            <label>
+                Password
+                <input type="password" id="loginPassword" value="admin123" required>
+            </label>
+            <button type="submit" class="primary-button">Login</button>
+            <button type="button" id="showCreateAccount" class="link-button">Create Account</button>
+            <button type="button" id="showForgotPassword" class="link-button">Forgot Password?</button>
+        </form>
+
+        <form id="createAccountForm" class="stack-form hidden">
+            <label>
+                Email
+                <input type="email" id="createAccountEmail" placeholder="Enter your email" required>
+            </label>
+            <label>
+                Password
+                <input type="password" id="createAccountPassword" placeholder="Create a password" required>
+            </label>
+            <label>
+                Confirm Password
+                <input type="password" id="createAccountConfirmPassword" placeholder="Confirm your password" required>
+            </label>
+            <button type="submit" class="primary-button">Create Account</button>
+            <button type="button" id="backToLoginFromCreate" class="link-button">Back to Login</button>
+        </form>
+
+        <form id="forgotPasswordForm" class="stack-form hidden">
+            <label>
+                Registered Email
+                <input type="email" id="forgotEmail" placeholder="Enter your email" required>
+            </label>
+            <label>
+                New Password
+                <input type="password" id="forgotNewPassword" placeholder="Enter new password" required>
+            </label>
+            <label>
+                Confirm Password
+                <input type="password" id="forgotConfirmPassword" placeholder="Confirm new password" required>
+            </label>
+            <button type="submit" class="primary-button">Reset Password</button>
+            <button type="button" id="backToLogin" class="link-button">Back to Login</button>
+        </form>
+
+        <div class="auth-note">
+            Demo login: <code>admin@payment.local</code> / <code>admin123</code>
+        </div>
+    </section>
+</div>
+
+<div class="page-shell hidden">
+    <header class="hero">
+        <div class="hero-copy">
+            <p class="eyebrow">Spring Boot Payment Gateway</p>
+            <h1>Collect, inspect, and refund payments from one dashboard.</h1>
+            <p class="hero-text">
+                This frontend is wired to your existing Java APIs and runs from the same project.
+            </p>
+        </div>
+        <div class="hero-metrics">
+            <article class="metric-card">
+                <span class="metric-label">Total Payments</span>
+                <strong id="totalPayments">0</strong>
+            </article>
+            <article class="metric-card">
+                <span class="metric-label">Captured Value</span>
+                <strong id="capturedValue">INR 0.00</strong>
+            </article>
+            <article class="metric-card">
+                <span class="metric-label">Refunded Value</span>
+                <strong id="refundedValue">INR 0.00</strong>
+            </article>
+            <article class="metric-card session-card">
+                <span class="metric-label">Signed In As</span>
+                <strong id="sessionEmail">admin@payment.local</strong>
+                <button type="button" id="logoutButton" class="secondary-button session-button">Logout</button>
+            </article>
+        </div>
+    </header>
+
+    <main class="dashboard-grid">
+        <section class="panel">
+            <div class="panel-heading">
+                <h2>Create Payment</h2>
+                <p id="paymentFlowHint">Choose a payment method and continue through the active payment flow.</p>
+            </div>
+            <form id="paymentForm" class="form-grid">
+                <label>
+                    Merchant ID
+                    <input type="text" name="merchantId" value="merchant-demo" required>
+                </label>
+                <label>
+                    Amount
+                    <input type="number" name="amount" value="100.00" step="0.01" min="1" required>
+                </label>
+                <label>
+                    Currency
+                    <input type="text" name="currency" value="INR" maxlength="3" required>
+                </label>
+                <label>
+                    Payment Method
+                    <select name="paymentMethod" id="paymentMethod" required>
+                        <option value="CARD" selected>Card</option>
+                        <option value="UPI">UPI</option>
+                    </select>
+                </label>
+                <label class="card-only-field">
+                    Card Number
+                    <input type="password" name="cardNumber" value="4111111111111111" maxlength="16" inputmode="numeric" autocomplete="off" required>
+                </label>
+                <label class="upi-only-field hidden">
+                    UPI ID
+                    <input type="text" name="upiId" value="demo@upi" autocomplete="off">
+                </label>
+                <label class="card-only-field">
+                    Expiry Month
+                    <input type="text" name="expiryMonth" value="12" maxlength="2" required>
+                </label>
+                <label class="card-only-field">
+                    Expiry Year
+                    <input type="text" name="expiryYear" value="2099" maxlength="4" required>
+                </label>
+                <label class="card-only-field">
+                    CVV
+                    <input type="password" name="cvv" value="123" maxlength="3" required>
+                </label>
+                <button type="submit" class="primary-button">Create Payment</button>
+            </form>
+        </section>
+
+        <section class="panel panel-side">
+            <div class="panel-heading">
+                <h2>Lookup Payment</h2>
+                <p>Search any transaction by payment ID.</p>
+            </div>
+            <form id="lookupForm" class="stack-form">
+                <label>
+                    Payment ID
+                    <input type="text" id="lookupPaymentId" placeholder="Enter payment ID" required>
+                </label>
+                <button type="submit" class="secondary-button">Fetch Payment</button>
+            </form>
+            <div id="lookupResult" class="detail-card empty-state">
+                Search results will appear here.
+            </div>
+        </section>
+
+        <section class="panel panel-wide">
+            <div class="panel-heading">
+                <h2>Payment Activity</h2>
+                <p>Review recent transactions and send refund requests to the other side for approval.</p>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>Payment ID</th>
+                        <th>Merchant</th>
+                        <th>Amount</th>
+                        <th>Status</th>
+                        <th>Card</th>
+                        <th>Updated</th>
+                        <th>Action</th>
+                    </tr>
+                    </thead>
+                    <tbody id="paymentsTableBody">
+                    <tr>
+                        <td colspan="7" class="table-empty">No payments yet.</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <div id="toast" class="toast hidden"></div>
+</div>
+
+<script src="/app.js?v=20260502-localdemo"></script>
+</body>
+</html>
