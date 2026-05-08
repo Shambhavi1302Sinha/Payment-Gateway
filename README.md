@@ -148,7 +148,7 @@ Refunds are only allowed within the configured refund window. By default, a paym
 - Create a local `.env` file in the project root with:
   `RAZORPAY_KEY_ID=your_razorpay_key_id`
   `RAZORPAY_KEY_SECRET=your_razorpay_key_secret`
-- `.env` is gitignored, and the app imports it via Spring config at startup.
+- `.env` is local-only and ignored by Git, and the app imports it via Spring config at startup.
 - Hosted Razorpay checkout is prefilled with demo mobile number `9876543210`.
 - Tests still use the mock processor through `payment.processor.mode=mock` in `src/test/resources/application.properties`.
 - Change `payment.refund.window-hours` in `src/main/resources/application.properties` to adjust the refund cutoff.
